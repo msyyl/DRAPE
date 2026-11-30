@@ -213,7 +213,7 @@ def get_tcga_multi_labeled_dataloaders(gex_features_df, drug, batch_size):
     masked_labels = (~np.array(tcga_labeled_df.isnull())).astype(int)
     print("number of non-NA labels: {}".format(np.sum(masked_labels)))
     # Binarize labels  
-    Binarize={'Complete Response':1.0, 'Partial Response':0.0, 'Clinical Progressive Disease':0.0,
+    Binarize={'Complete Response':1.0, 'Partial Response':1.0, 'Clinical Progressive Disease':0.0,
               'Stable Disease':0.0, np.nan:-1.0}
     
     tcga_labeled_df = tcga_labeled_df.replace(Binarize, regex=False)
